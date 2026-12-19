@@ -1,0 +1,19 @@
+# Local drafts and contact data
+/private/
+/drafts/
+/out/
+*.html
+*.doc
+*.docx
+*.pdf
+*.rtf
+*.zip
+*.env
+.env*
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

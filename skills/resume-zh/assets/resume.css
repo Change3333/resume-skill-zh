@@ -1,0 +1,80 @@
+/* A4, one column, system fonts. No downloads, JavaScript, or fixed page breaks. */
+@page { size: A4 portrait; margin: 15mm 17mm; }
+:root {
+  --ink: #162d3d;
+  --text: #263d49;
+  --muted: #455d68;
+  --accent: #006960;
+  --line: #bdd0d1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #e8eeef;
+  color: var(--text);
+  font: 11pt/1.65 "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+main {
+  margin: 8mm auto;
+  width: min(210mm, 100%);
+  min-height: 297mm;
+  padding: 15mm 17mm;
+  background: white;
+  box-shadow: 0 6px 30px #142e3f18;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 5mm;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 3.5mm;
+  break-inside: avoid;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1, h3, strong { color: var(--ink); font-weight: 700; }
+h1 { font-size: 25pt; letter-spacing: .06em; line-height: 1.28; }
+.role { color: var(--accent); font-weight: 600; font-size: 14pt; }
+.contact { flex-basis: 100%; color: var(--muted); margin-top: 1.3mm; font-size: 10pt; }
+h2, h3 { break-after: avoid; break-inside: avoid; }
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 3.5mm;
+  margin: 5.8mm 0 2.4mm;
+  color: var(--accent);
+  font-size: 13pt;
+  letter-spacing: .07em;
+  line-height: 1.35;
+}
+h2::after { content: ""; flex: 1; border-top: .8pt solid var(--line); }
+h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 3mm;
+  align-items: baseline;
+  margin: 4.3mm 0 1.5mm;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+h2 + h3 { margin-top: 0; }
+.period { margin-left: auto; font-weight: 400; font-size: 10.5pt; color: var(--muted); }
+p, li { widows: 2; orphans: 2; text-wrap: pretty; }
+section p + p, p + ul, ul + p, li + li { margin-top: 1.7mm; }
+ul { padding-left: 1.32em; }
+li { padding-left: .18em; break-inside: avoid; }
+li::marker { color: var(--accent); }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
+@media screen and (max-width: 795px) {
+  main { margin: 0; min-height: 100vh; padding: 6vw; }
+  h3 { display: block; }
+  .period { display: block; margin: .3em 0; }
+}
+@media print {
+  body { background: white; }
+  main { margin: 0; padding: 0; width: auto; min-height: 0; box-shadow: none; }
+  h2 + *, h3 + * { break-before: avoid; }
+  h3:last-child { break-after: auto; }
+}
